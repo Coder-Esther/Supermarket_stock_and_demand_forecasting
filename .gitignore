@@ -1,0 +1,25 @@
+# Raw Kaggle data: large, and not ours to redistribute.
+# The .gitkeep exceptions keep the empty folders visible in Git.
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed data and databases can be rebuilt by running the code.
+data/processed/*
+!data/processed/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# Virtual environment: rebuilt from requirements.txt
+.venv/
+
+# Python and Jupyter leftovers
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets and editor/system files
+.env
+.streamlit/secrets.toml
+.vscode/
+Thumbs.db

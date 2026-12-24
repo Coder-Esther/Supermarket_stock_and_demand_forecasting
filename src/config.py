@@ -1,0 +1,38 @@
+"""Project settings in one place.
+
+Change the store or product families here and the rest of the project follows.
+Keeping these out of the other files means no setting is hidden or repeated.
+"""
+
+from pathlib import Path
+
+# --- Folders ---------------------------------------------------------------
+# Built from this file's location, so the code works on any computer.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+RAW_ZIP = RAW_DIR / "store-sales-time-series-forecasting.zip"
+
+# --- Scope -----------------------------------------------------------------
+STORE_NBR = 44  # Quito
+
+# Names must match the "family" column in train.csv exactly.
+FAMILIES = {
+    "DAIRY": "steady",
+    "HOME AND KITCHEN I": "promotion-affected",
+    "HOME APPLIANCES": "irregular",
+}
+
+# --- Forecasting -----------------------------------------------------------
+HORIZON_DAYS = 14  # the manager asked for the next 14 days
+N_BACKTEST_FOLDS = 8  # 8 x 14 = 112 days, 26 April to 15 August 2017
+
+# --- Reordering: ASSUMPTIONS, NOT DATA -------------------------------------
+# The Kaggle data has no lead times or stock levels. These are placeholders
+# that a real manager would replace with their own figures.
+ASSUMED_LEAD_TIME_DAYS = {
+    "DAIRY": 3,
+    "HOME AND KITCHEN I": 7,
+    "HOME APPLIANCES": 7,
+}
+ASSUMED_SERVICE_LEVEL = 0.95
