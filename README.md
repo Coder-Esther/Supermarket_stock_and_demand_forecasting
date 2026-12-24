@@ -1,7 +1,7 @@
 # Supermarket stock and demand forecasting
 
 Forecasting 14 days of sales for a supermarket, and turning the forecast into
-reorder suggestions. **Work in progress: Stage 1 of 10 (setup) is complete.**
+reorder suggestions. **Work in progress: Stage 2 of 10 (data checks) is complete.**
 
 Data: [Kaggle Store Sales - Time Series Forecasting](https://www.kaggle.com/competitions/store-sales-time-series-forecasting)
 (Corporación Favorita, Ecuador). It contains sales, but no stock levels or lead
@@ -17,8 +17,15 @@ times. Any such values in this project are labelled assumptions.
 py -3.14 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -m src.extract_data
+.venv\Scripts\python.exe -m src.clean_data
 .venv\Scripts\python.exe -m pytest
 ```
+
+## Data checks
+
+Unusual days are flagged, not deleted. See the
+[cleaning log](reports/cleaning_log.md) for every decision and the
+[data checks notebook](notebooks/01_data_checks.ipynb) for the evidence.
 
 ## Folders
 

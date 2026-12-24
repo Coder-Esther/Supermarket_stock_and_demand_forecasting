@@ -23,6 +23,14 @@ FAMILIES = {
     "HOME APPLIANCES": "irregular",
 }
 
+# --- Data cleaning rules ----------------------------------------------------
+# On ordinary days Home Appliances sells nothing roughly 1 day in 8, so seven
+# zeros in a row is very unlikely to be chance. It suggests "not available".
+ZERO_RUN_DAYS = 7
+
+# Flag a day that sells over 5 times the usual amount. Flag only, never delete.
+OUTLIER_RATIO = 5
+
 # --- Forecasting -----------------------------------------------------------
 HORIZON_DAYS = 14  # the manager asked for the next 14 days
 N_BACKTEST_FOLDS = 8  # 8 x 14 = 112 days, 26 April to 15 August 2017
