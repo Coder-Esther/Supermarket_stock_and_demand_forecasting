@@ -1,7 +1,7 @@
 # Supermarket stock and demand forecasting
 
 Forecasting 14 days of sales for a supermarket, and turning the forecast into
-reorder suggestions. **Work in progress: Stage 5 of 10 (baseline) is complete.**
+reorder suggestions. **Work in progress: Stage 6 of 10 (models) is complete.**
 
 Data: [Kaggle Store Sales - Time Series Forecasting](https://www.kaggle.com/competitions/store-sales-time-series-forecasting)
 (Corporación Favorita, Ecuador). It contains sales, but no stock levels or lead
@@ -45,6 +45,12 @@ the test period.
 The baseline repeats the latest known sales for each weekday. The
 [baseline notebook](notebooks/03_baseline.ipynb) scores it on practice dates only. The final
 test period stays unused until every model is ready.
+
+## Models
+
+Holt-Winters and LightGBM are compared with the baseline on practice dates in the
+[models notebook](notebooks/04_models.ipynb), which also explains how data leakage is
+prevented. Final results will come from the unused test period.
 
 ## Folders
 
