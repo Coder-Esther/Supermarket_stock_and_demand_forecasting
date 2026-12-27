@@ -1,7 +1,7 @@
 # Supermarket stock and demand forecasting
 
 Forecasting 14 days of sales for a supermarket, and turning the forecast into
-reorder suggestions. **Work in progress: Stage 7 of 10 (evaluation) is complete.**
+reorder suggestions. **Work in progress: Stage 8 of 10 (reordering) is complete.**
 
 Data: [Kaggle Store Sales - Time Series Forecasting](https://www.kaggle.com/competitions/store-sales-time-series-forecasting)
 (Corporación Favorita, Ecuador). It contains sales, but no stock levels or lead
@@ -21,6 +21,7 @@ py -3.14 -m venv .venv
 .venv\Scripts\python.exe -m src.build_database
 .venv\Scripts\python.exe -m src.run_queries
 .venv\Scripts\python.exe -m src.evaluate
+.venv\Scripts\python.exe -m src.plan
 .venv\Scripts\python.exe -m pytest
 ```
 
@@ -67,6 +68,15 @@ Total miss as a share of sales (WAPE), over eight 14-day forecasts from 26 April
 Home Appliances is not reliable with any model: always forecasting zero would score
 100%. It also appears to have been unavailable for part of the test. Details are in the
 [evaluation notebook](notebooks/05_evaluation.ipynb).
+
+## Reordering
+
+Safety stock comes from the size of past forecast errors. **Lead times, service level and
+cover days are assumptions, and stock on hand is simulated**, because the data contains none
+of them. They are set in [src/config.py](src/config.py).
+
+The [reordering notebook](notebooks/06_reordering.ipynb) shows the plan, tests the safety
+stock on later dates, and shows how the results change when the assumptions change.
 
 ## Folders
 

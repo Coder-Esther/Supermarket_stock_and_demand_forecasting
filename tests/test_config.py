@@ -26,3 +26,8 @@ def test_backtest_start_matches_the_number_of_folds():
     last_day = pd.Timestamp("2017-08-15")  # the last day in train.csv
     test_days = config.HORIZON_DAYS * config.N_BACKTEST_FOLDS
     assert pd.Timestamp(config.BACKTEST_START) == last_day - pd.Timedelta(days=test_days - 1)
+
+
+def test_an_order_never_needs_more_days_than_we_forecast():
+    longest_wait = max(config.ASSUMED_LEAD_TIME_DAYS.values())
+    assert longest_wait + config.ASSUMED_COVER_DAYS <= config.HORIZON_DAYS

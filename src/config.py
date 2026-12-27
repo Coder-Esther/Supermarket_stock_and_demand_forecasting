@@ -51,3 +51,10 @@ ASSUMED_LEAD_TIME_DAYS = {
     "HOME APPLIANCES": 7,
 }
 ASSUMED_SERVICE_LEVEL = 0.95
+
+# How many days of sales each order should cover, after it arrives.
+ASSUMED_COVER_DAYS = 7
+
+# Pretend stock on hand, measured in days of forecast sales. SIMULATED: the
+# data has no stock levels. A real manager would type in a stock count.
+SIMULATED_STOCK_DAYS = 7
