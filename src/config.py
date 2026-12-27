@@ -12,6 +12,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 RAW_ZIP = RAW_DIR / "store-sales-time-series-forecasting.zip"
+DATABASE = PROCESSED_DIR / "store_sales.duckdb"
+SQL_DIR = PROJECT_ROOT / "sql"
 
 # --- Scope -----------------------------------------------------------------
 STORE_NBR = 44  # Quito

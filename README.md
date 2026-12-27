@@ -1,7 +1,7 @@
 # Supermarket stock and demand forecasting
 
 Forecasting 14 days of sales for a supermarket, and turning the forecast into
-reorder suggestions. **Work in progress: Stage 2 of 10 (data checks) is complete.**
+reorder suggestions. **Work in progress: Stage 3 of 10 (SQL) is complete.**
 
 Data: [Kaggle Store Sales - Time Series Forecasting](https://www.kaggle.com/competitions/store-sales-time-series-forecasting)
 (Corporación Favorita, Ecuador). It contains sales, but no stock levels or lead
@@ -18,6 +18,8 @@ py -3.14 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -m src.extract_data
 .venv\Scripts\python.exe -m src.clean_data
+.venv\Scripts\python.exe -m src.build_database
+.venv\Scripts\python.exe -m src.run_queries
 .venv\Scripts\python.exe -m pytest
 ```
 
@@ -26,6 +28,11 @@ py -3.14 -m venv .venv
 Unusual days are flagged, not deleted. See the
 [cleaning log](reports/cleaning_log.md) for every decision and the
 [data checks notebook](notebooks/01_data_checks.ipynb) for the evidence.
+
+## SQL
+
+Eight business questions are answered with DuckDB. Read the [queries](sql) or the
+[results](reports/sql_results.md).
 
 ## Folders
 
