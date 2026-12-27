@@ -1,7 +1,7 @@
 # Supermarket stock and demand forecasting
 
 Forecasting 14 days of sales for a supermarket, and turning the forecast into
-reorder suggestions. **Work in progress: Stage 8 of 10 (reordering) is complete.**
+reorder suggestions. **Work in progress: Stage 9 of 10 (dashboard) is complete.**
 
 Data: [Kaggle Store Sales - Time Series Forecasting](https://www.kaggle.com/competitions/store-sales-time-series-forecasting)
 (Corporación Favorita, Ecuador). It contains sales, but no stock levels or lead
@@ -22,6 +22,7 @@ py -3.14 -m venv .venv
 .venv\Scripts\python.exe -m src.run_queries
 .venv\Scripts\python.exe -m src.evaluate
 .venv\Scripts\python.exe -m src.plan
+.venv\Scripts\python.exe -m src.export_powerbi
 .venv\Scripts\python.exe -m pytest
 ```
 
@@ -77,6 +78,20 @@ of them. They are set in [src/config.py](src/config.py).
 
 The [reordering notebook](notebooks/06_reordering.ipynb) shows the plan, tests the safety
 stock on later dates, and shows how the results change when the assumptions change.
+
+## Dashboard
+
+![Dashboard showing the Dairy forecast, safety stock and reorder point](reports/figures/09_dashboard.jpg)
+
+The manager can enter their own stock, delivery time and service level, and the reorder
+point updates at once. After the setup commands, start it with:
+
+```powershell
+.venv\Scripts\python.exe -m streamlit run app/dashboard.py
+```
+
+`src.export_powerbi` also saves clean CSV files for Power BI in `data/processed/powerbi`.
+Connect the tables to `dates` on `date` and to `families` on `family`.
 
 ## Folders
 
