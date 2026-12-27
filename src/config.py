@@ -36,6 +36,9 @@ OUTLIER_RATIO = 5
 # --- Forecasting -----------------------------------------------------------
 HORIZON_DAYS = 14  # the manager asked for the next 14 days
 N_BACKTEST_FOLDS = 8  # 8 x 14 = 112 days, 26 April to 15 August 2017
+# Exploration and model settings may only use data from before this date.
+# Choosing features by looking at the test period would be a form of leakage.
+BACKTEST_START = "2017-04-26"
 
 # --- Reordering: ASSUMPTIONS, NOT DATA -------------------------------------
 # The Kaggle data has no lead times or stock levels. These are placeholders
